@@ -1,0 +1,137 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+header{
+    display: flex;
+    justify-content: center;
+    background-color: #A3A69F;
+    align-self: stretch;
+     position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100; /* ensure it's on top */
+  padding: 10px 0; /* optional spacing */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* optional drop shadow */
+}
+
+header img{
+     width: 200px;
+    border-radius: 30px;
+    padding-top: 20px;
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+main{
+    max-width: 1200px;
+    column-count: 4;
+    column-width: 25%;
+    column-gap: 20px;
+    padding-top: 125px;
+}
+
+img{
+    width: 100%;
+    border-radius: 30px;
+    display: block;
+    margin-bottom: 20px;
+    animation-name: pulse;
+    animation-duration: 5s;
+    animation-iteration-count: 2;
+}
+
+div {
+    position: relative;
+}
+
+ion-icon {
+    position: absolute;
+    right: 30px;
+    bottom: 30px;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+@keyframes pulse{
+    from {
+        transform: scale(0.9);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+footer{
+    background-color: #A3A69f;
+    height: 100px;
+    width: 100%;
+    align-self: stretch;
+   
+    }
+
+
+    /* Lightbox overlay */
+#lightbox {
+  display: none; /* hidden initially */
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4); /* dark overlay */
+  backdrop-filter: blur(1px);  /* <-- adds background blur */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Enlarged image */
+#lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.6);
+  animation: zoomIn 0.3s ease;
+  object-fit: cover;
+  object-position: top;
+  width: auto;
+}
+
+/* Close button */
+#lightbox #close {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  font-size: 40px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Zoom animation */
+@keyframes zoomIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+
+
+@media screen and (max-width: 700px) {
+    main {
+        column-count: 3;
+    }
+    ion-icon {
+        font-size: 25px;
+        bottom: 20px;
+        right: 20px;
+    }
+}
